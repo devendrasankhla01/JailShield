@@ -52,8 +52,8 @@ export function App() {
 
   if (checkingAuth) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F0F3F7] text-slate-600 text-sm">
-        <div className="ksp-card px-6 py-4 rounded-xl flex items-center gap-3">
+      <div className="min-h-screen flex items-center justify-center bg-[#F3F6FA] text-slate-600 text-sm">
+        <div className="ksp-card px-6 py-4 rounded-2xl flex items-center gap-3">
           <div className="w-2.5 h-2.5 rounded-full bg-[#0B4EA2] animate-ping" />
           <span>Loading Karnataka Prisons Voice Intelligence...</span>
         </div>
@@ -66,7 +66,7 @@ export function App() {
   }
 
   const navItems = [
-    { id: 'dashboard', label: 'Home / Dashboard', icon: LayoutDashboard },
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'recordings', label: 'Recorded Audio', icon: FileAudio },
     { id: 'live-record', label: 'Live Record & AI', icon: Mic },
     { id: 'live', label: 'Live Monitor', icon: Radio },
@@ -76,51 +76,48 @@ export function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F0F3F7] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#F3F6FA] text-slate-900">
       {/* Top Official Karnataka State Header */}
-      <header className="bg-white border-b border-slate-200 px-4 md:px-8 py-3">
+      <header className="bg-white border-b border-slate-200/80 px-4 md:px-8 py-3">
         <div className="max-w-[1380px] mx-auto flex flex-wrap items-center justify-between gap-4">
-          {/* Left Emblem & Bilingual Title */}
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 via-red-600 to-amber-700 p-0.5 shadow-sm flex items-center justify-center shrink-0">
-              <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
-                <Shield className="w-6 h-6 text-[#0B4EA2]" />
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0B4EA2] to-[#072B5E] p-0.5 shadow-md flex items-center justify-center shrink-0">
+              <div className="w-full h-full rounded-[14px] bg-white flex items-center justify-center">
+                <Shield className="w-5 h-5 text-[#0B4EA2]" />
               </div>
             </div>
             <div>
-              <div className="text-base md:text-lg font-bold text-slate-900 leading-tight">
-                Prison Voice Intelligence Portal
+              <div className="flex items-center gap-2">
+                <span className="text-base md:text-lg font-extrabold text-slate-900 tracking-tight leading-tight">
+                  JailShield
+                </span>
+                <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                  Karnataka Prisons
+                </span>
               </div>
-              <div className="text-[11px] text-slate-500">
-                Karnataka Prisons &amp; Correctional Services
-              </div>
-              <div className="text-xs font-semibold text-slate-800 mt-0.5">
-                ಕರ್ನಾಟಕ ಕಾರಾಗೃಹಗಳ ಧ್ವನಿ ಗುಪ್ತಚರ ಪೋರ್ಟಲ್
+              <div className="text-[11px] text-slate-500 font-medium">
+                ಕರ್ನಾಟಕ ಕಾರಾಗೃಹಗಳ ಧ್ವನಿ ಗುಪ್ತಚರ ಪೋರ್ಟಲ್ · Prison Voice Intelligence
               </div>
             </div>
           </div>
 
-          {/* Right: System Badge + Officer Profile + Saffron Logout/Action Button */}
           <div className="flex items-center gap-3">
-            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <div className="text-right">
-                <div className="text-[11px] font-bold text-[#0B4EA2] leading-none">
-                  JAILSHIELD · AI
-                </div>
-                <div className="text-[10px] text-slate-500">Sarvam saaras:v4 + 105B</div>
-              </div>
+              <span className="text-[11px] font-semibold text-emerald-800">
+                Sarvam saaras:v4 + 105B Ready
+              </span>
             </div>
 
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-50/60 border border-blue-100">
-              <div className="w-7 h-7 rounded-full bg-[#0B4EA2] text-white text-xs font-bold flex items-center justify-center">
+            <div className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="w-7 h-7 rounded-lg bg-[#0B4EA2] text-white text-xs font-bold flex items-center justify-center">
                 {user.full_name.charAt(0)}
               </div>
               <div>
                 <div className="text-xs font-semibold text-slate-900 leading-none">
                   {user.full_name}
                 </div>
-                <div className="text-[10px] text-[#0B4EA2] font-semibold uppercase mt-0.5">
+                <div className="text-[10px] text-[#0B4EA2] font-bold uppercase mt-0.5">
                   {user.role}
                 </div>
               </div>
@@ -128,7 +125,7 @@ export function App() {
 
             <button
               onClick={handleLogout}
-              className="btn-ksp-orange px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5"
+              className="btn-ksp-orange px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Logout</span>
@@ -137,9 +134,9 @@ export function App() {
         </div>
       </header>
 
-      {/* Official Royal Blue Navigation Bar with Gold Accent */}
+      {/* Sleek Royal Blue Navigation Bar with Pill Tabs */}
       <nav className="ksp-navbar sticky top-0 z-30 shadow-md">
-        <div className="max-w-[1380px] mx-auto px-4 md:px-8 flex items-center gap-1 overflow-x-auto">
+        <div className="max-w-[1380px] mx-auto px-4 md:px-8 py-2 flex items-center gap-1.5 overflow-x-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -147,13 +144,13 @@ export function App() {
               <button
                 key={item.id}
                 onClick={() => navigate(item.id)}
-                className={`flex items-center gap-2 px-4 py-3 text-xs md:text-[13px] font-semibold whitespace-nowrap transition-all border-b-2 ${
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                   active
-                    ? 'bg-white/15 text-white border-[#F7941D]'
-                    : 'text-blue-100 hover:text-white hover:bg-white/10 border-transparent'
+                    ? 'bg-white text-[#0B4EA2] shadow-sm'
+                    : 'text-blue-100 hover:text-white hover:bg-white/10'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#0B4EA2]' : ''}`} />
                 <span>{item.label}</span>
               </button>
             );
@@ -176,11 +173,10 @@ export function App() {
         </div>
       </main>
 
-      {/* Official Government Footer */}
+      {/* Official Footer */}
       <footer className="bg-white border-t border-slate-200 py-4 px-6 text-center text-[11px] text-slate-500">
-        Disclaimer: This system belongs to Karnataka Prisons &amp; Correctional Services, Government
-        of Karnataka. AI performs first-pass screening only; an authorised human officer must verify
-        every alert.
+        Karnataka Prisons &amp; Correctional Services · AI performs first-pass contextual screening;
+        every alert is verified by an authorised human officer.
       </footer>
     </div>
   );

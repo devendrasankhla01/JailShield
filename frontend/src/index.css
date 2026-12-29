@@ -3,8 +3,8 @@
 @layer base {
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #F0F3F7;
-    color: #1E293B;
+    background-color: #F3F6FA;
+    color: #0F172A;
     overflow-x: hidden;
   }
 
@@ -13,77 +13,84 @@
   }
 }
 
-/* Official Karnataka Police Portal Surfaces */
+/* Modern GovTech Card Surfaces */
 .ksp-card {
   background: #FFFFFF;
-  border: 1px solid #DCE3EC;
-  box-shadow: 0 2px 6px rgba(11, 78, 162, 0.05);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 8px 24px -6px rgba(11, 78, 162, 0.06);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              border-color 0.22s ease;
 }
 
 .ksp-tile {
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ksp-tile:hover {
-  transform: translateY(-2px);
-  border-color: #0B4EA2;
-  box-shadow: 0 6px 16px rgba(11, 78, 162, 0.10);
+  transform: translateY(-3px);
+  border-color: rgba(11, 78, 162, 0.35);
+  box-shadow: 0 12px 24px -8px rgba(11, 78, 162, 0.16);
 }
 
-/* Royal Blue Portal Navigation Bar */
+/* Deep Royal Blue Command Hero */
+.ksp-hero-banner {
+  background:
+    radial-gradient(circle at 88% 20%, rgba(245, 158, 11, 0.22), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(56, 189, 248, 0.18), transparent 50%),
+    linear-gradient(125deg, #072B5E 0%, #0B4EA2 58%, #0E5EC2 100%);
+  box-shadow: 0 14px 32px -10px rgba(7, 43, 94, 0.38);
+}
+
+/* Sleek Royal Blue Navigation Bar */
 .ksp-navbar {
-  background: linear-gradient(90deg, #093E82 0%, #0B4EA2 50%, #093E82 100%);
-  border-bottom: 3px solid #D99B26;
+  background: rgba(9, 55, 117, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid #E5A024;
 }
 
-/* Section Header Bar (Portal Services / Public Information style) */
 .ksp-section-header {
-  background: linear-gradient(90deg, #0B4EA2 0%, #1060C0 100%);
-  border-top: 2px solid #10B981;
+  background: linear-gradient(90deg, #0A438C 0%, #0E5BC0 100%);
 }
 
 /* Primary Buttons */
-.btn-ksp-blue {
-  background: linear-gradient(180deg, #0B4EA2 0%, #083D80 100%);
+.btn-ksp-blue, .btn-emerald {
+  background: linear-gradient(180deg, #0E5EC2 0%, #094594 100%);
   color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(11, 78, 162, 0.25);
   transition: all 0.2s ease;
 }
 
-.btn-ksp-blue:hover {
-  background: linear-gradient(180deg, #0E5EC2 0%, #0A4A99 100%);
+.btn-ksp-blue:hover, .btn-emerald:hover {
+  background: linear-gradient(180deg, #126CE0 0%, #0B52AD 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(11, 78, 162, 0.3);
 }
 
 .btn-ksp-orange {
-  background: linear-gradient(180deg, #F7941D 0%, #E67E00 100%);
+  background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%);
   color: #FFFFFF;
-  box-shadow: 0 2px 6px rgba(230, 126, 0, 0.28);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.28);
   transition: all 0.2s ease;
 }
 
 .btn-ksp-orange:hover {
-  background: linear-gradient(180deg, #FFA233 0%, #F08600 100%);
-}
-
-/* Keep compatibility with btn-emerald used in subviews, mapped to KSP Royal Blue */
-.btn-emerald {
-  background: linear-gradient(180deg, #0B4EA2 0%, #083D80 100%);
-  color: #FFFFFF;
-  box-shadow: 0 2px 6px rgba(11, 78, 162, 0.22);
-  transition: all 0.2s ease;
-}
-
-.btn-emerald:hover {
-  background: linear-gradient(180deg, #0E5EC2 0%, #0A4A99 100%);
+  background: linear-gradient(180deg, #FBBF24 0%, #EA8A0C 100%);
+  transform: translateY(-1px);
 }
 
 .saas-card {
   background: #FFFFFF;
-  border: 1px solid #DCE3EC;
-  box-shadow: 0 2px 6px rgba(11, 78, 162, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 8px 24px -6px rgba(11, 78, 162, 0.06);
 }
 
 .saas-input {
@@ -96,13 +103,13 @@
 .saas-input:focus {
   outline: none;
   border-color: #0B4EA2;
-  box-shadow: 0 0 0 3px rgba(11, 78, 162, 0.12);
+  box-shadow: 0 0 0 3px rgba(11, 78, 162, 0.14);
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -122,7 +129,7 @@
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeInUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .waveform-bar {
