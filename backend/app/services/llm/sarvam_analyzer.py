@@ -117,7 +117,11 @@ def analyze_segments_with_llm(segments: List[IndexedSegment]) -> List[SegmentFla
     flags: List[SegmentFlag] = []
 
     for item in parsed.get("flags", []):
-        raw_ids = item.get("segment_ids", [])
+        raw_ids = item.get("segment_ids")
+        if raw_ids is None and item.get("segment_id") is not None:
+            raw_ids = [item.get("segment_id")]
+        if not isinstance(raw_ids, list):
+            raw_ids = [raw_ids] if raw_ids is not None else []
         valid_ids = [int(i) for i in raw_ids if str(i).isdigit() and int(i) in seg_map]
         if not valid_ids:
             continue
