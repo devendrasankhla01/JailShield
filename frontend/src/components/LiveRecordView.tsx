@@ -159,8 +159,11 @@ export const LiveRecordView: React.FC = () => {
       timerRef.current = null;
     }
     if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
-      wsRef.current.send(JSON.stringify({ type: 'stop' }));
-      wsRef.current.close();
+      const wsToClose = wsRef.current;
+      wsToClose.send(JSON.stringify({ type: 'stop' }));
+      window.setTimeout(() => {
+        if (wsToClose.readyState === WebSocket.OPEN) wsToClose.close();
+      }, 1500);
     }
     processorRef.current?.disconnect();
     audioCtxRef.current?.close();
@@ -316,9 +319,14 @@ export const LiveRecordView: React.FC = () => {
 
       {/* Stage 1: Final Batch Result */}
       {analyzing && (
-        <div className="saas-card rounded-2xl p-8 flex items-center justify-center gap-3 text-sm text-slate-600">
-          <Loader2 className="w-5 h-5 animate-spin text-emerald-700" />
-          <span>Converting with ffmpeg, transcribing with Sarvam Batch (saaras:v4), and running LLM analysis...</span>
+        <div className="saas-card rounded-2xl p-8 flex flex-col items-center justify-center gap-2 text-sm text-slate-700">
+          <div className="flex items-center gap-3 font-semibold">
+            <Loader2 className="w-5 h-5 animate-spin text-emerald-700" />
+            <span>Running Stage 1: Sarvam Batch Diarization + Sarvam-105B Screening...</span>
+          </div>
+          <p className="text-xs text-slate-500">
+            Batch diarization typically takes 20–45 seconds on Sarvam servers. Please wait.
+          </p>
         </div>
       )}
 

@@ -159,19 +159,20 @@ async def live_record_stream_ws(websocket: WebSocket, session_id: str):
                     data = event if isinstance(event, dict) else getattr(event, "model_dump", lambda: {})()
                     if not isinstance(data, dict):
                         continue
-                    transcript = ""
-                    if "data" in data and isinstance(data["data"], dict):
-                        transcript = str(data["data"].get("transcript", "")).strip()
-                    elif "transcript" in data:
-                        transcript = str(data.get("transcript", "")).strip()
+                    if data.get("type") != "data" and "transcript" not in data:
+                        continue
+                    payload = data.get("data") if isinstance(data.get("data"), dict) else data
+                    transcript = str(payload.get("transcript", "")).strip()
 
                     if not transcript:
                         continue
 
                     current_pos = round(total_pcm_bytes / bytes_per_second, 2)
-                    start_t = round(last_segment_end, 2)
-                    end_t = max(start_t, current_pos)
-                    last_segment_end = end_t
+                    s_start = payload.get("speech_start")
+                    s_end = payload.get("speech_end")
+                    start_t = round(float(s_start), 2) if s_start is not None else round(last_segment_end, 2)
+                    end_t = round(float(s_end), 2) if s_end is not None else max(start_t, current_pos)
+                    last_segment_end = max(last_segment_end, end_t)
                     seg_counter += 1
 
                     seg = IndexedSegment(
@@ -235,11 +236,11 @@ async def live_record_stream_ws(websocket: WebSocket, session_id: str):
                         total_pcm_bytes += len(raw_pcm)
                         await sarvam_ws.transcribe(
                             audio=msg["audio"],
-                            encoding="audio/pcm",
                             sample_rate=sample_rate,
                         )
                     elif msg.get("type") == "stop":
                         await sarvam_ws.flush()
+                        await asyncio.sleep(1.2)
                         break
             finally:
                 recv_task.cancel()

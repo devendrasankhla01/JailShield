@@ -46,6 +46,25 @@ export const RecordingsView: React.FC<Props> = ({ initialRecordingId }) => {
     loadRecordings();
   }, []);
 
+  // Auto-poll while any recording is still processing
+  useEffect(() => {
+    const isProcessing = (s: string) =>
+      s === 'uploaded' || s === 'transcribing' || s === 'analysing';
+    const needsPoll =
+      recordings.some((r) => isProcessing(r.status)) ||
+      (selected ? isProcessing(selected.status) : false);
+    if (!needsPoll) return;
+
+    const timer = window.setInterval(() => {
+      loadRecordings(search || undefined);
+      if (selected && isProcessing(selected.status)) {
+        openDetail(selected.id);
+      }
+    }, 2500);
+    return () => window.clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recordings, selected, search]);
+
   useEffect(() => {
     if (initialRecordingId) {
       openDetail(initialRecordingId);

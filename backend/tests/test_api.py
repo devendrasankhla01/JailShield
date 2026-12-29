@@ -60,7 +60,10 @@ def test_auth_dashboard_and_privileged_exclusion():
         assert detail.json()["status"] == "excluded_privileged"
 
 
-def test_tts_and_live_record_validation():
+def test_tts_and_live_record_validation(monkeypatch):
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "SARVAM_API_KEY", "")
     with TestClient(app) as client:
         res = client.post("/api/auth/login", data={"username": "officer", "password": "officer123"})
         token = res.json()["access_token"]

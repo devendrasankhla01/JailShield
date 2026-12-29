@@ -35,7 +35,7 @@ class SarvamSTTProvider(STTProvider):
         )
         job.upload_files(file_paths=[str(audio_path)])
         job.start()
-        job.wait_until_complete()
+        job.wait_until_complete(poll_interval=2)
 
         with tempfile.TemporaryDirectory() as tmpdir:
             job.download_outputs(output_dir=tmpdir)
