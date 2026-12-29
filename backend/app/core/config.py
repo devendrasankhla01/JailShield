@@ -23,10 +23,10 @@ class Settings(BaseSettings):
     STT_PROVIDER: str = "mock"  # mock | sarvam
     SARVAM_API_KEY: str = ""
 
-    LLM_PROVIDER: str = "mock"  # mock | openai_compatible
+    LLM_PROVIDER: str = "sarvam"  # mock | sarvam | openai_compatible
     LLM_API_KEY: str = ""
     LLM_BASE_URL: str = "https://api.openai.com/v1"
-    LLM_MODEL: str = "gpt-4o-mini"
+    LLM_MODEL: str = "sarvam-105b"
 
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
 

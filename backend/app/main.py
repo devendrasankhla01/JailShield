@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import admin, alerts, auth, dashboard, live, recordings
+from app.api.routes import admin, alerts, auth, dashboard, live, live_record, recordings, tts
 from app.core.config import settings
 from app.db.seed import seed_initial_data
 from app.db.session import Base, SessionLocal, engine
@@ -41,6 +41,8 @@ app.include_router(alerts.router)
 app.include_router(dashboard.router)
 app.include_router(admin.router)
 app.include_router(live.router)
+app.include_router(tts.router)
+app.include_router(live_record.router)
 
 
 @app.get("/api/health")

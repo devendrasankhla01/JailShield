@@ -9,20 +9,24 @@ import {
   LayoutDashboard,
   LogOut,
   Mail,
+  Mic,
   Plus,
   Radio,
   Search,
   Settings,
   ShieldAlert,
   ShieldCheck,
+  Volume2,
 } from 'lucide-react';
 import { api, getToken, setToken } from './api';
 import { AdminView } from './components/AdminView';
 import { AlertsView } from './components/AlertsView';
 import { DashboardView } from './components/DashboardView';
 import { LiveMonitorView } from './components/LiveMonitorView';
+import { LiveRecordView } from './components/LiveRecordView';
 import { LoginView } from './components/LoginView';
 import { RecordingsView } from './components/RecordingsView';
+import { TtsTestView } from './components/TtsTestView';
 import type { User } from './types';
 
 export function App() {
@@ -72,8 +76,10 @@ export function App() {
   const mainMenu = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'recordings', label: 'Recordings', icon: FileAudio },
+    { id: 'live-record', label: 'Live Record & AI', icon: Mic },
     { id: 'live', label: 'Live Monitor', icon: Radio },
     { id: 'alerts', label: 'AI Alerts', icon: AlertTriangle },
+    { id: 'tts', label: 'TTS Test', icon: Volume2 },
   ];
 
   const generalMenu = [
@@ -83,8 +89,10 @@ export function App() {
   const tabTitle: Record<string, string> = {
     dashboard: 'Dashboard',
     recordings: 'Recorded Audio',
+    'live-record': 'Live Record & AI',
     live: 'Live Monitoring',
     alerts: 'AI Alerts',
+    tts: 'Sarvam TTS Test',
     admin: 'Administration',
   };
 
@@ -294,8 +302,10 @@ export function App() {
             {activeTab === 'recordings' && (
               <RecordingsView initialRecordingId={selectedRecordingId} />
             )}
+            {activeTab === 'live-record' && <LiveRecordView />}
             {activeTab === 'live' && <LiveMonitorView />}
             {activeTab === 'alerts' && <AlertsView />}
+            {activeTab === 'tts' && <TtsTestView />}
             {activeTab === 'admin' && <AdminView currentUser={user} />}
           </div>
         </main>

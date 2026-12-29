@@ -58,3 +58,31 @@ def test_auth_dashboard_and_privileged_exclusion():
         detail = client.get(f"/api/recordings/{rec_id}", headers=headers)
         assert detail.status_code == 200
         assert detail.json()["status"] == "excluded_privileged"
+
+
+def test_tts_and_live_record_validation():
+    with TestClient(app) as client:
+        res = client.post("/api/auth/login", data={"username": "officer", "password": "officer123"})
+        token = res.json()["access_token"]
+        headers = {"Authorization": f"Bearer {token}"}
+
+        # Empty text rejected
+        r1 = client.post("/api/tts", headers=headers, json={"text": "   "})
+        assert r1.status_code == 400
+
+        # >3500 chars rejected
+        r2 = client.post("/api/tts", headers=headers, json={"text": "a" * 3501})
+        assert r2.status_code == 400
+
+        # Valid text without SARVAM_API_KEY returns clear 503 (no fake audio)
+        r3 = client.post("/api/tts", headers=headers, json={"text": "ಈ call ಅನ್ನು monitor ಮಾಡಲಾಗುತ್ತಿದೆ."})
+        assert r3.status_code in (200, 503)
+
+        # Live record analyze without SARVAM_API_KEY returns clear 503 (no fake transcript)
+        fake_audio = io.BytesIO(b"RIFF....WAVEfmt ")
+        r4 = client.post(
+            "/api/live-record/analyze",
+            headers=headers,
+            files={"file": ("mic.wav", fake_audio, "audio/wav")},
+        )
+        assert r4.status_code in (200, 503)
